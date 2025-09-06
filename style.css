@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Orbitron:wght@400;700;900&display=swap');
 
 * {
     margin: 0;
@@ -29,13 +29,16 @@
 }
 
 body {
-    font-family: 'Inter', sans-serif;
+    font-family: 'Press Start 2P', monospace;
     background: linear-gradient(135deg, var(--primary-bg) 0%, var(--secondary-bg) 50%, #4a3728 100%);
     min-height: 100vh;
     overflow-x: hidden;
     overflow-y: auto;
     position: relative;
     color: var(--secondary-text);
+    image-rendering: pixelated;
+    image-rendering: -moz-crisp-edges;
+    image-rendering: crisp-edges;
 }
 
 body::before {
@@ -46,9 +49,20 @@ body::before {
     width: 100%;
     height: 100%;
     background: 
-        radial-gradient(circle at 20% 80%, rgba(178, 34, 34, 0.15) 0%, transparent 50%),
-        radial-gradient(circle at 80% 20%, rgba(218, 165, 32, 0.1) 0%, transparent 50%),
-        radial-gradient(circle at 40% 40%, rgba(70, 130, 180, 0.08) 0%, transparent 50%);
+        repeating-linear-gradient(
+            0deg,
+            transparent,
+            transparent 20px,
+            rgba(218, 165, 32, 0.03) 20px,
+            rgba(218, 165, 32, 0.03) 22px
+        ),
+        repeating-linear-gradient(
+            90deg,
+            transparent,
+            transparent 20px,
+            rgba(178, 34, 34, 0.03) 20px,
+            rgba(178, 34, 34, 0.03) 22px
+        );
     pointer-events: none;
     z-index: -1;
 }
@@ -60,17 +74,29 @@ body::before {
     min-height: 100vh;
     display: flex;
     flex-direction: column;
+    gap: 24px;
+    border: 4px solid var(--vintage-gold);
+    border-style: double;
+    background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(218, 165, 32, 0.05) 2px,
+        rgba(218, 165, 32, 0.05) 4px
+    );
 }
 
 .header {
     text-align: center;
     margin-bottom: 30px;
-    background: var(--glass-bg);
-    backdrop-filter: blur(20px);
-    border-radius: 24px;
+    background: var(--card-bg);
+    border: 3px solid var(--vintage-gold);
+    border-style: inset;
     padding: 30px;
-    border: 1px solid var(--border-color);
-    box-shadow: 0 8px 32px var(--shadow-color);
+    box-shadow: 
+        inset 0 0 20px rgba(0, 0, 0, 0.5),
+        0 0 0 2px var(--vintage-brown),
+        0 8px 16px rgba(0, 0, 0, 0.4);
     position: relative;
     overflow: hidden;
 }
@@ -125,9 +151,12 @@ body::before {
 }
 
 .score-board > div:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
-    border-color: var(--neon-blue);
+    transform: translate(-1px, -1px);
+    box-shadow: 
+        inset 0 0 0 1px var(--vintage-brown),
+        4px 4px 0px var(--vintage-brown),
+        8px 8px 12px rgba(0, 0, 0, 0.6);
+    border-style: inset;
 }
 
 .game-area {
@@ -174,10 +203,15 @@ body::before {
 }
 
 #next-canvas {
+    border: 4px solid var(--vintage-gold);
+    border-style: outset;
     background: var(--card-bg);
-    border-radius: 16px;
-    border: 1px solid var(--border-color);
-    box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.3);
+    box-shadow: 
+        inset 0 0 0 2px var(--vintage-brown),
+        0 0 0 4px var(--vintage-red),
+        8px 8px 0px var(--vintage-brown),
+        12px 12px 16px rgba(0, 0, 0, 0.6);
+    image-rendering: pixelated;
 }
 
 .character-display {
@@ -189,16 +223,22 @@ body::before {
 .character {
     width: 60px;
     height: 60px;
-    border-radius: 16px;
+    border: 3px solid var(--vintage-gold);
+    border-style: outset;
+    background: var(--card-bg);
+    cursor: pointer;
+    transition: all 0.2s ease;
     display: flex;
     align-items: center;
     justify-content: center;
-    cursor: pointer;
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    background: var(--card-bg);
-    border: 1px solid var(--border-color);
-    overflow: hidden;
+    font-size: 24px;
     position: relative;
+    overflow: hidden;
+    box-shadow: 
+        inset 0 0 0 1px var(--vintage-brown),
+        3px 3px 0px var(--vintage-brown),
+        6px 6px 8px rgba(0, 0, 0, 0.4);
+    image-rendering: pixelated;
 }
 
 .character::before {
@@ -225,37 +265,56 @@ body::before {
 
 .character:hover {
     transform: translateY(-4px) scale(1.05);
-    box-shadow: 0 8px 24px rgba(0, 212, 255, 0.3);
-    border-color: var(--neon-blue);
+    box-shadow: 0 8px 24px rgba(218, 165, 32, 0.4);
+    border-color: var(--vintage-gold);
 }
 
 .character.active {
-    background: linear-gradient(135deg, var(--neon-pink), var(--neon-purple));
-    border-color: var(--neon-pink);
-    box-shadow: 0 0 24px var(--neon-pink);
-    animation: neonPulse 2s ease-in-out infinite;
+    background: linear-gradient(135deg, var(--vintage-red), var(--vintage-gold));
+    border-color: var(--vintage-red);
+    box-shadow: 0 0 24px var(--vintage-red);
+    animation: vintagePulse 2s ease-in-out infinite;
 }
 
 .character.active::before {
     opacity: 0.2;
 }
 
-@keyframes neonPulse {
+@keyframes vintagePulse {
     0%, 100% { 
-        box-shadow: 0 0 24px var(--neon-pink);
+        box-shadow: 0 0 24px var(--vintage-red);
         transform: scale(1);
     }
     50% { 
-        box-shadow: 0 0 32px var(--neon-pink), 0 0 48px rgba(255, 107, 157, 0.3);
+        box-shadow: 0 0 32px var(--vintage-red), 0 0 48px rgba(178, 34, 34, 0.4);
         transform: scale(1.02);
+    }
+}
+
+@keyframes retroPulse {
+    0%, 100% { 
+        text-shadow: 
+            2px 2px 0px var(--vintage-red),
+            4px 4px 0px var(--vintage-brown),
+            6px 6px 8px rgba(0, 0, 0, 0.8),
+            0 0 20px var(--vintage-gold);
+    }
+    50% { 
+        text-shadow: 
+            2px 2px 0px var(--vintage-red),
+            4px 4px 0px var(--vintage-brown),
+            6px 6px 8px rgba(0, 0, 0, 0.8),
+            0 0 40px var(--vintage-gold),
+            0 0 60px var(--vintage-red);
     }
 }
 
 .control-info {
     color: var(--secondary-text);
-    font-size: 0.9em;
+    font-size: 0.8em;
     line-height: 1.6;
-    font-family: 'JetBrains Mono', monospace;
+    font-family: 'Press Start 2P', monospace;
+    letter-spacing: 1px;
 }
 
 .control-info p {
@@ -268,8 +327,8 @@ body::before {
 }
 
 .control-info p:hover {
-    background: rgba(0, 212, 255, 0.1);
-    border-color: var(--neon-blue);
+    background: rgba(218, 165, 32, 0.2);
+    border-color: var(--vintage-gold);
 }
 
 .game-board {
@@ -280,19 +339,19 @@ body::before {
 }
 
 #game-canvas {
-    background: #0f0f23;
+    background: #2c1810;
     border: 2px solid var(--border-color);
     border-radius: 20px;
     box-shadow: 
-        0 0 40px rgba(0, 212, 255, 0.2),
-        inset 0 0 20px rgba(0, 0, 0, 0.3);
+        0 0 40px rgba(139, 69, 19, 0.3),
+        inset 0 0 20px rgba(0, 0, 0, 0.4);
     transition: all 0.3s ease;
 }
 
 #game-canvas:hover {
     box-shadow: 
-        0 0 60px rgba(0, 212, 255, 0.3),
-        inset 0 0 20px rgba(0, 0, 0, 0.1);
+        0 0 60px rgba(218, 165, 32, 0.4),
+        inset 0 0 20px rgba(0, 0, 0, 0.2);
 }
 
 .game-overlay {
@@ -329,22 +388,25 @@ body::before {
     left: 0;
     right: 0;
     bottom: 0;
-    background: linear-gradient(135deg, var(--neon-blue), var(--neon-purple), var(--neon-pink));
-    opacity: 0.1;
+    background: linear-gradient(135deg, var(--vintage-red), var(--vintage-gold), var(--vintage-blue));
+    opacity: 0.15;
     border-radius: 24px;
 }
 
 .start-screen h2, .pause-screen h2, .game-over-screen h2 {
-    font-family: 'Inter', sans-serif;
-    font-weight: 700;
-    font-size: 2.2em;
+    font-family: 'Press Start 2P', monospace;
+    font-weight: 400;
+    font-size: 1.8em;
+    text-align: center;
     margin-bottom: 24px;
-    background: linear-gradient(135deg, var(--neon-blue), var(--neon-purple));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
+    color: var(--vintage-gold);
+    text-shadow: 
+        2px 2px 0px var(--vintage-red),
+        4px 4px 0px var(--vintage-brown),
+        6px 6px 8px rgba(0, 0, 0, 0.8);
     position: relative;
-    z-index: 1;
+    animation: retroPulse 2s ease-in-out infinite;
+    letter-spacing: 2px;
 }
 
 .start-screen p, .pause-screen p, .game-over-screen p {
@@ -356,22 +418,24 @@ body::before {
 }
 
 .magic-button {
-    background: linear-gradient(135deg, var(--neon-pink), var(--neon-purple));
-    border: none;
+    background: linear-gradient(135deg, var(--vintage-red), var(--vintage-gold));
+    border: 3px solid var(--vintage-gold);
+    border-style: outset;
+    color: var(--primary-text);
     padding: 16px 32px;
-    border-radius: 16px;
-    color: var(--secondary-text);
-    font-family: 'Inter', sans-serif;
-    font-weight: 600;
-    font-size: 1.1em;
+    font-size: 0.9em;
+    font-family: 'Press Start 2P', monospace;
+    font-weight: 400;
     cursor: pointer;
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    box-shadow: 0 8px 24px rgba(255, 107, 157, 0.3);
-    text-transform: none;
-    letter-spacing: -0.01em;
+    transition: all 0.2s ease;
+    box-shadow: 
+        inset 0 0 0 1px var(--vintage-brown),
+        4px 4px 0px var(--vintage-brown),
+        8px 8px 12px rgba(0, 0, 0, 0.5);
     position: relative;
-    z-index: 1;
     overflow: hidden;
+    letter-spacing: 1px;
+    text-transform: uppercase;
 }
 
 .magic-button::before {
@@ -386,9 +450,13 @@ body::before {
 }
 
 .magic-button:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 12px 32px rgba(255, 107, 157, 0.4);
-    background: linear-gradient(135deg, var(--neon-blue), var(--neon-pink));
+    transform: translate(-1px, -1px);
+    border-style: inset;
+    box-shadow: 
+        inset 0 0 0 1px var(--vintage-brown),
+        2px 2px 0px var(--vintage-brown),
+        4px 4px 8px rgba(0, 0, 0, 0.6);
+    background: linear-gradient(135deg, var(--vintage-gold), var(--vintage-blue));
 }
 
 .magic-button:hover::before {
@@ -396,7 +464,11 @@ body::before {
 }
 
 .magic-button:active {
-    transform: translateY(-2px);
+    transform: translate(1px, 1px);
+    box-shadow: 
+        inset 0 0 0 1px var(--vintage-brown),
+        1px 1px 0px var(--vintage-brown),
+        2px 2px 4px rgba(0, 0, 0, 0.8);
 }
 
 .magic-effects {
@@ -413,27 +485,27 @@ body::before {
     position: absolute;
     width: 12px;
     height: 12px;
-    background: radial-gradient(circle, var(--neon-blue), var(--neon-purple), transparent);
+    background: radial-gradient(circle, var(--vintage-gold), var(--vintage-red), transparent);
     border-radius: 50%;
-    animation: modernSparkle 1.2s ease-out forwards;
-    box-shadow: 0 0 8px var(--neon-blue);
+    animation: vintageSparkle 1.2s ease-out forwards;
+    box-shadow: 0 0 8px var(--vintage-gold);
 }
 
-@keyframes modernSparkle {
+@keyframes vintageSparkle {
     0% {
         opacity: 1;
         transform: scale(0) rotate(0deg);
-        box-shadow: 0 0 8px var(--neon-blue);
+        box-shadow: 0 0 8px var(--vintage-gold);
     }
     50% {
         opacity: 1;
         transform: scale(1) rotate(90deg);
-        box-shadow: 0 0 16px var(--neon-purple);
+        box-shadow: 0 0 16px var(--vintage-red);
     }
     100% {
         opacity: 0;
         transform: scale(1.5) rotate(180deg);
-        box-shadow: 0 0 24px var(--neon-pink);
+        box-shadow: 0 0 24px var(--vintage-blue);
     }
 }
 
@@ -443,30 +515,30 @@ body::before {
     height: 30px;
     background: linear-gradient(90deg, 
         transparent, 
-        var(--neon-blue), 
-        var(--neon-purple), 
-        var(--neon-pink), 
+        var(--vintage-gold), 
+        var(--vintage-red), 
+        var(--vintage-blue), 
         transparent
     );
-    animation: modernLineClear 0.6s ease-out;
-    box-shadow: 0 0 20px var(--neon-blue);
+    animation: vintageLineClear 0.6s ease-out;
+    box-shadow: 0 0 20px var(--vintage-gold);
 }
 
-@keyframes modernLineClear {
+@keyframes vintageLineClear {
     0% { 
         opacity: 0; 
         transform: scaleX(0);
-        box-shadow: 0 0 20px var(--neon-blue);
+        box-shadow: 0 0 20px var(--vintage-gold);
     }
     50% { 
         opacity: 1; 
         transform: scaleX(1);
-        box-shadow: 0 0 40px var(--neon-purple);
+        box-shadow: 0 0 40px var(--vintage-red);
     }
     100% { 
         opacity: 0; 
         transform: scaleX(1);
-        box-shadow: 0 0 60px var(--neon-pink);
+        box-shadow: 0 0 60px var(--vintage-blue);
     }
 }
 
@@ -512,36 +584,36 @@ body::before {
     }
 }
 
-/* Modern Disney character piece colors */
+/* Vintage Disney character piece colors */
 .tetris-piece-mickey { 
-    background: linear-gradient(135deg, var(--neon-blue), var(--neon-purple));
-    box-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
+    background: linear-gradient(135deg, var(--vintage-brown), var(--vintage-gold));
+    box-shadow: 0 0 20px rgba(139, 69, 19, 0.4);
 }
 .tetris-piece-minnie { 
-    background: linear-gradient(135deg, var(--neon-pink), var(--neon-purple));
-    box-shadow: 0 0 20px rgba(255, 107, 157, 0.3);
+    background: linear-gradient(135deg, var(--vintage-red), var(--vintage-gold));
+    box-shadow: 0 0 20px rgba(178, 34, 34, 0.4);
 }
 .tetris-piece-donald { 
-    background: linear-gradient(135deg, var(--neon-blue), var(--neon-green));
-    box-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
+    background: linear-gradient(135deg, var(--vintage-blue), var(--vintage-cream));
+    box-shadow: 0 0 20px rgba(70, 130, 180, 0.4);
 }
 .tetris-piece-goofy { 
-    background: linear-gradient(135deg, var(--neon-green), var(--neon-blue));
-    box-shadow: 0 0 20px rgba(78, 205, 196, 0.3);
+    background: linear-gradient(135deg, var(--vintage-brown), var(--vintage-blue));
+    box-shadow: 0 0 20px rgba(139, 69, 19, 0.4);
 }
 .tetris-piece-elsa { 
-    background: linear-gradient(135deg, var(--neon-blue), rgba(255, 255, 255, 0.8));
-    box-shadow: 0 0 20px rgba(0, 212, 255, 0.4);
+    background: linear-gradient(135deg, var(--vintage-blue), var(--vintage-cream));
+    box-shadow: 0 0 20px rgba(70, 130, 180, 0.5);
 }
 .tetris-piece-ariel { 
-    background: linear-gradient(135deg, var(--neon-green), var(--neon-pink));
-    box-shadow: 0 0 20px rgba(78, 205, 196, 0.3);
+    background: linear-gradient(135deg, var(--vintage-red), var(--vintage-gold));
+    box-shadow: 0 0 20px rgba(178, 34, 34, 0.4);
 }
 
-/* Additional modern styling */
+/* Additional vintage styling */
 * {
     scrollbar-width: thin;
-    scrollbar-color: var(--neon-purple) var(--card-bg);
+    scrollbar-color: var(--vintage-gold) var(--card-bg);
 }
 
 *::-webkit-scrollbar {
@@ -554,10 +626,10 @@ body::before {
 }
 
 *::-webkit-scrollbar-thumb {
-    background: linear-gradient(135deg, var(--neon-purple), var(--neon-pink));
+    background: linear-gradient(135deg, var(--vintage-gold), var(--vintage-red));
     border-radius: 4px;
 }
 
 *::-webkit-scrollbar-thumb:hover {
-    background: linear-gradient(135deg, var(--neon-blue), var(--neon-purple));
+    background: linear-gradient(135deg, var(--vintage-red), var(--vintage-blue));
 }

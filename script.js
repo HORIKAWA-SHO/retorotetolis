@@ -355,8 +355,8 @@ class DisneyTetris {
     }
     
     draw() {
-        // Clear canvas with dark neon background
-        this.ctx.fillStyle = '#0f0f23';
+        // Clear canvas with vintage background
+        this.ctx.fillStyle = '#2c1810';
         this.ctx.fillRect(0, 0, this.canvas.width, this.canvas.height);
         
         // Draw board
@@ -1024,7 +1024,7 @@ class DisneyTetris {
     }
     
     drawGrid() {
-        this.ctx.strokeStyle = 'rgba(0, 212, 255, 0.1)';
+        this.ctx.strokeStyle = 'rgba(218, 165, 32, 0.2)';
         this.ctx.lineWidth = 1;
         
         // Draw vertical lines
@@ -1046,7 +1046,7 @@ class DisneyTetris {
     
     drawNextPiece() {
         this.nextCtx.clearRect(0, 0, this.nextCanvas.width, this.nextCanvas.height);
-        this.nextCtx.fillStyle = '#0f0f23';
+        this.nextCtx.fillStyle = '#2c1810';
         this.nextCtx.fillRect(0, 0, this.nextCanvas.width, this.nextCanvas.height);
         
         if (this.nextPiece) {

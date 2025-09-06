@@ -1,0 +1,563 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-bg: #2c1810;
+    --secondary-bg: #3d2817;
+    --accent-bg: #16213e;
+    --card-bg: rgba(139, 69, 19, 0.3);
+    --glass-bg: rgba(160, 82, 45, 0.2);
+    --primary-text: #f5deb3;
+    --secondary-text: #deb887;
+    --accent-text: #0f3460;
+    --neon-blue: #00d4ff;
+    --neon-purple: #b794f6;
+    --neon-pink: #ff6b9d;
+    --neon-green: #4ecdc4;
+    --border-color: rgba(205, 133, 63, 0.4);
+    --shadow-color: rgba(233, 69, 96, 0.3);
+    --vintage-red: #b22222;
+    --vintage-blue: #4682b4;
+    --vintage-cream: #f5f5dc;
+    --vintage-gold: #daa520;
+    --vintage-brown: #8b4513;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: linear-gradient(135deg, var(--primary-bg) 0%, var(--secondary-bg) 50%, #4a3728 100%);
+    min-height: 100vh;
+    overflow-x: hidden;
+    overflow-y: auto;
+    position: relative;
+    color: var(--secondary-text);
+}
+
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(circle at 20% 80%, rgba(178, 34, 34, 0.15) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(218, 165, 32, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 40% 40%, rgba(70, 130, 180, 0.08) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: -1;
+}
+
+.game-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 30px;
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    border-radius: 24px;
+    padding: 30px;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 8px 32px var(--shadow-color);
+    position: relative;
+    overflow: hidden;
+}
+
+.header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+    animation: shimmer 3s infinite;
+}
+
+.header h1 {
+    font-family: 'Inter', sans-serif;
+    font-weight: 700;
+    font-size: 2.8em;
+    background: linear-gradient(135deg, var(--neon-blue), var(--neon-purple), var(--neon-pink));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 15px;
+    letter-spacing: -0.02em;
+    position: relative;
+}
+
+@keyframes shimmer {
+    0% { left: -100%; }
+    100% { left: 100%; }
+}
+
+.score-board {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.score-board > div {
+    background: var(--card-bg);
+    backdrop-filter: blur(10px);
+    padding: 12px 24px;
+    border-radius: 16px;
+    color: var(--secondary-text);
+    font-weight: 500;
+    font-size: 1.1em;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+}
+
+.score-board > div:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+    border-color: var(--neon-blue);
+}
+
+.game-area {
+    display: flex;
+    gap: 20px;
+    flex: 1;
+    align-items: flex-start;
+}
+
+.side-panel {
+    width: 280px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.side-panel > div {
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    border-radius: 20px;
+    padding: 20px;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+}
+
+.side-panel > div:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
+    border-color: var(--neon-purple);
+}
+
+.side-panel h3 {
+    color: var(--secondary-text);
+    font-weight: 600;
+    margin-bottom: 16px;
+    text-align: center;
+    font-size: 1.2em;
+    letter-spacing: -0.01em;
+}
+
+.next-piece {
+    text-align: center;
+}
+
+#next-canvas {
+    background: var(--card-bg);
+    border-radius: 16px;
+    border: 1px solid var(--border-color);
+    box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.character-display {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.character {
+    width: 60px;
+    height: 60px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    overflow: hidden;
+    position: relative;
+}
+
+.character::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, var(--neon-blue), var(--neon-purple));
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    border-radius: 16px;
+}
+
+.character img {
+    width: 80%;
+    height: 80%;
+    object-fit: cover;
+    border-radius: 12px;
+    position: relative;
+    z-index: 1;
+}
+
+.character:hover {
+    transform: translateY(-4px) scale(1.05);
+    box-shadow: 0 8px 24px rgba(0, 212, 255, 0.3);
+    border-color: var(--neon-blue);
+}
+
+.character.active {
+    background: linear-gradient(135deg, var(--neon-pink), var(--neon-purple));
+    border-color: var(--neon-pink);
+    box-shadow: 0 0 24px var(--neon-pink);
+    animation: neonPulse 2s ease-in-out infinite;
+}
+
+.character.active::before {
+    opacity: 0.2;
+}
+
+@keyframes neonPulse {
+    0%, 100% { 
+        box-shadow: 0 0 24px var(--neon-pink);
+        transform: scale(1);
+    }
+    50% { 
+        box-shadow: 0 0 32px var(--neon-pink), 0 0 48px rgba(255, 107, 157, 0.3);
+        transform: scale(1.02);
+    }
+}
+
+.control-info {
+    color: var(--secondary-text);
+    font-size: 0.9em;
+    line-height: 1.6;
+    font-family: 'JetBrains Mono', monospace;
+}
+
+.control-info p {
+    margin-bottom: 8px;
+    padding: 8px 12px;
+    background: var(--card-bg);
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    transition: all 0.2s ease;
+}
+
+.control-info p:hover {
+    background: rgba(0, 212, 255, 0.1);
+    border-color: var(--neon-blue);
+}
+
+.game-board {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    position: relative;
+}
+
+#game-canvas {
+    background: #0f0f23;
+    border: 2px solid var(--border-color);
+    border-radius: 20px;
+    box-shadow: 
+        0 0 40px rgba(0, 212, 255, 0.2),
+        inset 0 0 20px rgba(0, 0, 0, 0.3);
+    transition: all 0.3s ease;
+}
+
+#game-canvas:hover {
+    box-shadow: 
+        0 0 60px rgba(0, 212, 255, 0.3),
+        inset 0 0 20px rgba(0, 0, 0, 0.1);
+}
+
+.game-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(15, 15, 35, 0.9);
+    backdrop-filter: blur(20px);
+    border-radius: 20px;
+}
+
+.start-screen, .pause-screen, .game-over-screen {
+    text-align: center;
+    color: var(--secondary-text);
+    padding: 48px;
+    background: var(--glass-bg);
+    border-radius: 24px;
+    border: 1px solid var(--border-color);
+    backdrop-filter: blur(30px);
+    box-shadow: 0 16px 64px rgba(0, 0, 0, 0.4);
+    position: relative;
+    overflow: hidden;
+}
+
+.start-screen::before, .pause-screen::before, .game-over-screen::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, var(--neon-blue), var(--neon-purple), var(--neon-pink));
+    opacity: 0.1;
+    border-radius: 24px;
+}
+
+.start-screen h2, .pause-screen h2, .game-over-screen h2 {
+    font-family: 'Inter', sans-serif;
+    font-weight: 700;
+    font-size: 2.2em;
+    margin-bottom: 24px;
+    background: linear-gradient(135deg, var(--neon-blue), var(--neon-purple));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    position: relative;
+    z-index: 1;
+}
+
+.start-screen p, .pause-screen p, .game-over-screen p {
+    font-size: 1.1em;
+    margin-bottom: 32px;
+    opacity: 0.9;
+    position: relative;
+    z-index: 1;
+}
+
+.magic-button {
+    background: linear-gradient(135deg, var(--neon-pink), var(--neon-purple));
+    border: none;
+    padding: 16px 32px;
+    border-radius: 16px;
+    color: var(--secondary-text);
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 1.1em;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 8px 24px rgba(255, 107, 157, 0.3);
+    text-transform: none;
+    letter-spacing: -0.01em;
+    position: relative;
+    z-index: 1;
+    overflow: hidden;
+}
+
+.magic-button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s ease;
+}
+
+.magic-button:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(255, 107, 157, 0.4);
+    background: linear-gradient(135deg, var(--neon-blue), var(--neon-pink));
+}
+
+.magic-button:hover::before {
+    left: 100%;
+}
+
+.magic-button:active {
+    transform: translateY(-2px);
+}
+
+.magic-effects {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1000;
+}
+
+.sparkle {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    background: radial-gradient(circle, var(--neon-blue), var(--neon-purple), transparent);
+    border-radius: 50%;
+    animation: modernSparkle 1.2s ease-out forwards;
+    box-shadow: 0 0 8px var(--neon-blue);
+}
+
+@keyframes modernSparkle {
+    0% {
+        opacity: 1;
+        transform: scale(0) rotate(0deg);
+        box-shadow: 0 0 8px var(--neon-blue);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1) rotate(90deg);
+        box-shadow: 0 0 16px var(--neon-purple);
+    }
+    100% {
+        opacity: 0;
+        transform: scale(1.5) rotate(180deg);
+        box-shadow: 0 0 24px var(--neon-pink);
+    }
+}
+
+.line-clear-effect {
+    position: absolute;
+    width: 100%;
+    height: 30px;
+    background: linear-gradient(90deg, 
+        transparent, 
+        var(--neon-blue), 
+        var(--neon-purple), 
+        var(--neon-pink), 
+        transparent
+    );
+    animation: modernLineClear 0.6s ease-out;
+    box-shadow: 0 0 20px var(--neon-blue);
+}
+
+@keyframes modernLineClear {
+    0% { 
+        opacity: 0; 
+        transform: scaleX(0);
+        box-shadow: 0 0 20px var(--neon-blue);
+    }
+    50% { 
+        opacity: 1; 
+        transform: scaleX(1);
+        box-shadow: 0 0 40px var(--neon-purple);
+    }
+    100% { 
+        opacity: 0; 
+        transform: scaleX(1);
+        box-shadow: 0 0 60px var(--neon-pink);
+    }
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .game-area {
+        flex-direction: column;
+        gap: 16px;
+    }
+    
+    .side-panel {
+        width: 100%;
+        flex-direction: row;
+        overflow-x: auto;
+        gap: 16px;
+    }
+    
+    .side-panel > div {
+        min-width: 240px;
+        flex-shrink: 0;
+    }
+    
+    .header h1 {
+        font-size: 2.2em;
+    }
+    
+    .score-board {
+        gap: 16px;
+    }
+    
+    .score-board > div {
+        padding: 10px 20px;
+        font-size: 1em;
+    }
+    
+    .character-display {
+        gap: 12px;
+    }
+    
+    .character {
+        width: 50px;
+        height: 50px;
+    }
+}
+
+/* Modern Disney character piece colors */
+.tetris-piece-mickey { 
+    background: linear-gradient(135deg, var(--neon-blue), var(--neon-purple));
+    box-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
+}
+.tetris-piece-minnie { 
+    background: linear-gradient(135deg, var(--neon-pink), var(--neon-purple));
+    box-shadow: 0 0 20px rgba(255, 107, 157, 0.3);
+}
+.tetris-piece-donald { 
+    background: linear-gradient(135deg, var(--neon-blue), var(--neon-green));
+    box-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
+}
+.tetris-piece-goofy { 
+    background: linear-gradient(135deg, var(--neon-green), var(--neon-blue));
+    box-shadow: 0 0 20px rgba(78, 205, 196, 0.3);
+}
+.tetris-piece-elsa { 
+    background: linear-gradient(135deg, var(--neon-blue), rgba(255, 255, 255, 0.8));
+    box-shadow: 0 0 20px rgba(0, 212, 255, 0.4);
+}
+.tetris-piece-ariel { 
+    background: linear-gradient(135deg, var(--neon-green), var(--neon-pink));
+    box-shadow: 0 0 20px rgba(78, 205, 196, 0.3);
+}
+
+/* Additional modern styling */
+* {
+    scrollbar-width: thin;
+    scrollbar-color: var(--neon-purple) var(--card-bg);
+}
+
+*::-webkit-scrollbar {
+    width: 8px;
+}
+
+*::-webkit-scrollbar-track {
+    background: var(--card-bg);
+    border-radius: 4px;
+}
+
+*::-webkit-scrollbar-thumb {
+    background: linear-gradient(135deg, var(--neon-purple), var(--neon-pink));
+    border-radius: 4px;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(135deg, var(--neon-blue), var(--neon-purple));
+}

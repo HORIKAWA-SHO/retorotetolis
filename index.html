@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEON TETRIS - 未来のテトリス</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <div class="header">
+            <h1>⚡ NEON TETRIS ⚡</h1>
+            <div class="score-board">
+                <div class="score">
+                    <span>スコア: </span>
+                    <span id="score">0</span>
+                </div>
+                <div class="level">
+                    <span>レベル: </span>
+                    <span id="level">1</span>
+                </div>
+                <div class="lines">
+                    <span>ライン: </span>
+                    <span id="lines">0</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="game-area">
+            <div class="side-panel">
+                <div class="next-piece">
+                    <h3>次のピース</h3>
+                    <canvas id="next-canvas" width="120" height="120"></canvas>
+                </div>
+                
+                <div class="disney-characters">
+                    <h3>キャラクター選択</h3>
+                    <div class="character-display">
+                        <div class="character mickey active" data-character="mickey">
+                            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='25' fill='%23000'/%3E%3Ccircle cx='35' cy='35' r='15' fill='%23000'/%3E%3Ccircle cx='65' cy='35' r='15' fill='%23000'/%3E%3Ccircle cx='45' cy='45' r='2' fill='%23fff'/%3E%3Ccircle cx='55' cy='45' r='2' fill='%23fff'/%3E%3Cellipse cx='50' cy='55' rx='3' ry='2' fill='%23fff'/%3E%3C/svg%3E" alt="Mickey Mouse">
+                        </div>
+                        <div class="character minnie" data-character="minnie">
+                            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='25' fill='%23000'/%3E%3Ccircle cx='35' cy='35' r='15' fill='%23000'/%3E%3Ccircle cx='65' cy='35' r='15' fill='%23000'/%3E%3Cpath d='M60 25 L70 20 L75 30 L65 35 Z' fill='%23ff69b4'/%3E%3Cpath d='M55 20 L65 15 L70 25 L60 30 Z' fill='%23ff1493'/%3E%3Ccircle cx='45' cy='45' r='2' fill='%23fff'/%3E%3Ccircle cx='55' cy='45' r='2' fill='%23fff'/%3E%3Cellipse cx='50' cy='55' rx='3' ry='2' fill='%23fff'/%3E%3C/svg%3E" alt="Minnie Mouse">
+                        </div>
+                        <div class="character donald" data-character="donald">
+                            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='25' fill='%23fff'/%3E%3Cellipse cx='50' cy='40' rx='8' ry='12' fill='%23ffa500'/%3E%3Ccircle cx='45' cy='45' r='2' fill='%23000'/%3E%3Ccircle cx='55' cy='45' r='2' fill='%23000'/%3E%3Cpath d='M40 35 Q50 25 60 35' stroke='%23000080' stroke-width='2' fill='none'/%3E%3Cpath d='M45 65 Q50 70 55 65' stroke='%23000080' stroke-width='2' fill='none'/%3E%3C/svg%3E" alt="Donald Duck">
+                        </div>
+                        <div class="character goofy" data-character="goofy">
+                            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cellipse cx='50' cy='50' rx='20' ry='25' fill='%23d2691e'/%3E%3Cellipse cx='45' cy='30' rx='8' ry='15' fill='%23000'/%3E%3Cellipse cx='55' cy='30' rx='8' ry='15' fill='%23000'/%3E%3Ccircle cx='45' cy='45' r='2' fill='%23fff'/%3E%3Ccircle cx='55' cy='45' r='2' fill='%23fff'/%3E%3Cellipse cx='50' cy='60' rx='8' ry='4' fill='%23000'/%3E%3Cpath d='M42 65 Q50 70 58 65' stroke='%23fff' stroke-width='2' fill='none'/%3E%3C/svg%3E" alt="Goofy">
+                        </div>
+                        <div class="character elsa" data-character="elsa">
+                            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='25' fill='%23f0e68c'/%3E%3Cpath d='M30 40 Q50 20 70 40 Q50 30 30 40' fill='%23e6e6fa'/%3E%3Ccircle cx='45' cy='45' r='2' fill='%2300bfff'/%3E%3Ccircle cx='55' cy='45' r='2' fill='%2300bfff'/%3E%3Cpath d='M45 55 Q50 60 55 55' stroke='%23ff69b4' stroke-width='2' fill='none'/%3E%3Cpath d='M25 25 L30 30 M75 25 L70 30 M50 15 L50 20 M35 20 L40 25 M65 20 L60 25' stroke='%2300bfff' stroke-width='1'/%3E%3C/svg%3E" alt="Elsa">
+                        </div>
+                        <div class="character ariel" data-character="ariel">
+                            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='45' r='20' fill='%23fdbcb4'/%3E%3Cpath d='M30 35 Q50 15 70 35 Q50 25 30 35' fill='%23ff4500'/%3E%3Ccircle cx='45' cy='42' r='2' fill='%2300bfff'/%3E%3Ccircle cx='55' cy='42' r='2' fill='%2300bfff'/%3E%3Cpath d='M45 50 Q50 55 55 50' stroke='%23ff69b4' stroke-width='2' fill='none'/%3E%3Cpath d='M30 65 Q50 75 70 65 Q50 85 30 65' fill='%2300ced1'/%3E%3Cpath d='M35 70 Q45 75 35 80 M65 70 Q55 75 65 80' stroke='%2300ced1' stroke-width='2' fill='none'/%3E%3C/svg%3E" alt="Ariel">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="controls">
+                    <h3>操作方法</h3>
+                    <div class="control-info">
+                        <p>← → : 移動</p>
+                        <p>↓ : 高速落下</p>
+                        <p>↑ : 回転</p>
+                        <p>スペース : 一気に落下</p>
+                        <p>P : 一時停止</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="game-board">
+                <canvas id="game-canvas" width="300" height="600"></canvas>
+                <div class="game-overlay" id="game-overlay">
+                    <div class="start-screen" id="start-screen">
+                        <h2>🎭 Disney Tetris へようこそ! 🎭</h2>
+                        <p>魔法のテトリスを始めましょう！</p>
+                        <button id="start-button" class="magic-button">ゲーム開始</button>
+                    </div>
+                    <div class="pause-screen" id="pause-screen" style="display: none;">
+                        <h2>⏸️ 一時停止中 ⏸️</h2>
+                        <p>Pキーで再開</p>
+                    </div>
+                    <div class="game-over-screen" id="game-over-screen" style="display: none;">
+                        <h2>🎪 ゲームオーバー 🎪</h2>
+                        <p>最終スコア: <span id="final-score">0</span></p>
+                        <button id="restart-button" class="magic-button">もう一度プレイ</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="magic-effects" id="magic-effects"></div>
+    </div>
+    
+    <audio id="background-music" loop>
+        <source src="disney-theme.mp3" type="audio/mpeg">
+    </audio>
+    
+    <audio id="line-clear-sound">
+        <source src="magic-sound.mp3" type="audio/mpeg">
+    </audio>
+    
+    <script src="script.js"></script>
+</body>
+</html>

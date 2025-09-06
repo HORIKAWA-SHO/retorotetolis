@@ -30,7 +30,9 @@
 
 body {
     font-family: 'Press Start 2P', monospace;
-    background: linear-gradient(135deg, var(--primary-bg) 0%, var(--secondary-bg) 50%, #4a3728 100%);
+    background: 
+        radial-gradient(circle at center, rgba(0,0,0,0) 0%, rgba(0,0,0,0.8) 100%),
+        linear-gradient(135deg, var(--primary-bg) 0%, var(--secondary-bg) 50%, #4a3728 100%);
     min-height: 100vh;
     overflow-x: hidden;
     overflow-y: auto;
@@ -39,6 +41,7 @@ body {
     image-rendering: pixelated;
     image-rendering: -moz-crisp-edges;
     image-rendering: crisp-edges;
+    animation: crtFlicker 0.15s infinite linear alternate;
 }
 
 body::before {
@@ -52,19 +55,27 @@ body::before {
         repeating-linear-gradient(
             0deg,
             transparent,
-            transparent 20px,
-            rgba(218, 165, 32, 0.03) 20px,
-            rgba(218, 165, 32, 0.03) 22px
-        ),
-        repeating-linear-gradient(
-            90deg,
-            transparent,
-            transparent 20px,
-            rgba(178, 34, 34, 0.03) 20px,
-            rgba(178, 34, 34, 0.03) 22px
+            transparent 2px,
+            rgba(0, 255, 0, 0.02) 2px,
+            rgba(0, 255, 0, 0.02) 4px
         );
     pointer-events: none;
-    z-index: -1;
+    z-index: 1000;
+    animation: scanlines 0.1s linear infinite;
+    opacity: 0.7;
+}
+
+body::after {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(ellipse at center, transparent 40%, rgba(0,0,0,0.9) 100%);
+    pointer-events: none;
+    z-index: 999;
 }
 
 .game-container {
@@ -75,30 +86,40 @@ body::before {
     display: flex;
     flex-direction: column;
     gap: 24px;
-    border: 4px solid var(--vintage-gold);
-    border-style: double;
-    background: repeating-linear-gradient(
-        0deg,
-        transparent,
-        transparent 2px,
-        rgba(218, 165, 32, 0.05) 2px,
-        rgba(218, 165, 32, 0.05) 4px
-    );
+    border: 8px solid var(--vintage-gold);
+    border-style: ridge;
+    background: 
+        radial-gradient(circle at 20% 20%, rgba(218, 165, 32, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(178, 34, 34, 0.1) 0%, transparent 50%),
+        var(--card-bg);
+    box-shadow: 
+        inset 0 0 50px rgba(0, 0, 0, 0.8),
+        0 0 100px rgba(218, 165, 32, 0.3),
+        0 0 200px rgba(178, 34, 34, 0.2);
+    position: relative;
+    transform: perspective(1000px) rotateX(2deg);
 }
 
 .header {
     text-align: center;
     margin-bottom: 30px;
-    background: var(--card-bg);
-    border: 3px solid var(--vintage-gold);
-    border-style: inset;
-    padding: 30px;
+    background: 
+        linear-gradient(45deg, 
+            var(--card-bg) 0%, 
+            rgba(218, 165, 32, 0.1) 50%, 
+            var(--card-bg) 100%);
+    border: 6px solid var(--vintage-gold);
+    border-style: ridge;
+    padding: 40px;
     box-shadow: 
-        inset 0 0 20px rgba(0, 0, 0, 0.5),
-        0 0 0 2px var(--vintage-brown),
-        0 8px 16px rgba(0, 0, 0, 0.4);
+        inset 0 0 30px rgba(0, 0, 0, 0.7),
+        0 0 0 3px var(--vintage-brown),
+        0 0 50px rgba(218, 165, 32, 0.5),
+        0 20px 40px rgba(0, 0, 0, 0.6);
     position: relative;
     overflow: hidden;
+    transform: perspective(800px) rotateX(5deg);
+    animation: headerGlow 3s ease-in-out infinite alternate;
 }
 
 .header::before {
@@ -151,12 +172,20 @@ body::before {
 }
 
 .score-board > div:hover {
-    transform: translate(-1px, -1px);
+    transform: perspective(400px) rotateX(10deg) translateY(-5px) scale(1.1);
     box-shadow: 
-        inset 0 0 0 1px var(--vintage-brown),
-        4px 4px 0px var(--vintage-brown),
-        8px 8px 12px rgba(0, 0, 0, 0.6);
+        inset 0 0 0 2px var(--vintage-brown),
+        inset 0 0 30px rgba(218, 165, 32, 0.3),
+        0 0 40px rgba(218, 165, 32, 0.6),
+        0 15px 0px var(--vintage-brown),
+        0 20px 25px rgba(0, 0, 0, 0.8);
     border-style: inset;
+    animation: characterPulse 0.6s ease-in-out;
+}
+
+@keyframes characterPulse {
+    0%, 100% { filter: brightness(1); }
+    50% { filter: brightness(1.3) saturate(1.2); }
 }
 
 .game-area {
@@ -203,15 +232,41 @@ body::before {
 }
 
 #next-canvas {
-    border: 4px solid var(--vintage-gold);
-    border-style: outset;
+    border: 8px solid var(--vintage-gold);
+    border-style: ridge;
     background: var(--card-bg);
     box-shadow: 
-        inset 0 0 0 2px var(--vintage-brown),
-        0 0 0 4px var(--vintage-red),
-        8px 8px 0px var(--vintage-brown),
-        12px 12px 16px rgba(0, 0, 0, 0.6);
+        inset 0 0 0 4px var(--vintage-brown),
+        inset 0 0 50px rgba(0, 0, 0, 0.8),
+        0 0 0 6px var(--vintage-red),
+        0 0 50px rgba(218, 165, 32, 0.6),
+        15px 15px 0px var(--vintage-brown),
+        20px 20px 30px rgba(0, 0, 0, 0.8);
     image-rendering: pixelated;
+    position: relative;
+    transform: perspective(600px) rotateX(3deg);
+    animation: canvasGlow 4s ease-in-out infinite alternate;
+}
+
+@keyframes canvasGlow {
+    0% { 
+        box-shadow: 
+            inset 0 0 0 4px var(--vintage-brown),
+            inset 0 0 50px rgba(0, 0, 0, 0.8),
+            0 0 0 6px var(--vintage-red),
+            0 0 50px rgba(218, 165, 32, 0.6),
+            15px 15px 0px var(--vintage-brown),
+            20px 20px 30px rgba(0, 0, 0, 0.8);
+    }
+    100% { 
+        box-shadow: 
+            inset 0 0 0 4px var(--vintage-brown),
+            inset 0 0 50px rgba(0, 0, 0, 0.8),
+            0 0 0 6px var(--vintage-red),
+            0 0 80px rgba(218, 165, 32, 0.9),
+            15px 15px 0px var(--vintage-brown),
+            20px 20px 30px rgba(0, 0, 0, 0.8);
+    }
 }
 
 .character-display {
@@ -221,24 +276,30 @@ body::before {
 }
 
 .character {
-    width: 60px;
-    height: 60px;
-    border: 3px solid var(--vintage-gold);
-    border-style: outset;
-    background: var(--card-bg);
+    width: 70px;
+    height: 70px;
+    border: 4px solid var(--vintage-gold);
+    border-style: ridge;
+    background: 
+        radial-gradient(circle at center, 
+            rgba(218, 165, 32, 0.1) 0%, 
+            var(--card-bg) 70%);
     cursor: pointer;
-    transition: all 0.2s ease;
+    transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 24px;
+    font-size: 28px;
     position: relative;
     overflow: hidden;
     box-shadow: 
-        inset 0 0 0 1px var(--vintage-brown),
-        3px 3px 0px var(--vintage-brown),
-        6px 6px 8px rgba(0, 0, 0, 0.4);
+        inset 0 0 0 2px var(--vintage-brown),
+        inset 0 0 20px rgba(0, 0, 0, 0.5),
+        0 0 20px rgba(218, 165, 32, 0.3),
+        5px 5px 0px var(--vintage-brown),
+        10px 10px 15px rgba(0, 0, 0, 0.6);
     image-rendering: pixelated;
+    transform: perspective(400px) rotateX(10deg);
 }
 
 .character::before {
@@ -270,10 +331,46 @@ body::before {
 }
 
 .character.active {
-    background: linear-gradient(135deg, var(--vintage-red), var(--vintage-gold));
+    background: 
+        radial-gradient(circle at center, 
+            rgba(178, 34, 34, 0.3) 0%, 
+            rgba(218, 165, 32, 0.2) 50%,
+            var(--card-bg) 100%);
     border-color: var(--vintage-red);
-    box-shadow: 0 0 24px var(--vintage-red);
-    animation: vintagePulse 2s ease-in-out infinite;
+    box-shadow: 
+        inset 0 0 0 2px var(--vintage-red),
+        inset 0 0 30px rgba(178, 34, 34, 0.4),
+        0 0 50px var(--vintage-red),
+        0 0 100px rgba(178, 34, 34, 0.3),
+        5px 5px 0px var(--vintage-brown),
+        10px 10px 15px rgba(0, 0, 0, 0.6);
+    animation: 
+        vintagePulse 2s ease-in-out infinite,
+        activeGlow 1.5s ease-in-out infinite alternate;
+    transform: perspective(400px) rotateX(10deg) scale(1.05);
+}
+
+@keyframes activeGlow {
+    0% { 
+        filter: brightness(1) saturate(1);
+        box-shadow: 
+            inset 0 0 0 2px var(--vintage-red),
+            inset 0 0 30px rgba(178, 34, 34, 0.4),
+            0 0 50px var(--vintage-red),
+            0 0 100px rgba(178, 34, 34, 0.3),
+            5px 5px 0px var(--vintage-brown),
+            10px 10px 15px rgba(0, 0, 0, 0.6);
+    }
+    100% { 
+        filter: brightness(1.2) saturate(1.3);
+        box-shadow: 
+            inset 0 0 0 2px var(--vintage-red),
+            inset 0 0 40px rgba(178, 34, 34, 0.6),
+            0 0 80px var(--vintage-red),
+            0 0 150px rgba(178, 34, 34, 0.5),
+            5px 5px 0px var(--vintage-brown),
+            10px 10px 15px rgba(0, 0, 0, 0.6);
+    }
 }
 
 .character.active::before {
@@ -294,18 +391,54 @@ body::before {
 @keyframes retroPulse {
     0%, 100% { 
         text-shadow: 
-            2px 2px 0px var(--vintage-red),
-            4px 4px 0px var(--vintage-brown),
-            6px 6px 8px rgba(0, 0, 0, 0.8),
-            0 0 20px var(--vintage-gold);
+            3px 3px 0px var(--vintage-red),
+            6px 6px 0px var(--vintage-brown),
+            9px 9px 15px rgba(0, 0, 0, 0.9),
+            0 0 30px var(--vintage-gold);
+        transform: scale(1);
     }
     50% { 
         text-shadow: 
-            2px 2px 0px var(--vintage-red),
-            4px 4px 0px var(--vintage-brown),
-            6px 6px 8px rgba(0, 0, 0, 0.8),
-            0 0 40px var(--vintage-gold),
-            0 0 60px var(--vintage-red);
+            3px 3px 0px var(--vintage-red),
+            6px 6px 0px var(--vintage-brown),
+            9px 9px 15px rgba(0, 0, 0, 0.9),
+            0 0 50px var(--vintage-gold),
+            0 0 80px var(--vintage-red);
+        transform: scale(1.02);
+    }
+}
+
+@keyframes shimmer {
+    0% { background-position: -400% 0; }
+    100% { background-position: 400% 0; }
+}
+
+@keyframes crtFlicker {
+    0% { opacity: 1; }
+    98% { opacity: 1; }
+    99% { opacity: 0.98; }
+    100% { opacity: 1; }
+}
+
+@keyframes scanlines {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(4px); }
+}
+
+@keyframes headerGlow {
+    0% { 
+        box-shadow: 
+            inset 0 0 30px rgba(0, 0, 0, 0.7),
+            0 0 0 3px var(--vintage-brown),
+            0 0 50px rgba(218, 165, 32, 0.5),
+            0 20px 40px rgba(0, 0, 0, 0.6);
+    }
+    100% { 
+        box-shadow: 
+            inset 0 0 30px rgba(0, 0, 0, 0.7),
+            0 0 0 3px var(--vintage-brown),
+            0 0 80px rgba(218, 165, 32, 0.8),
+            0 20px 40px rgba(0, 0, 0, 0.6);
     }
 }
 
@@ -369,16 +502,53 @@ body::before {
 }
 
 .start-screen, .pause-screen, .game-over-screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(circle at center, 
+            rgba(44, 24, 16, 0.95) 0%, 
+            rgba(0, 0, 0, 0.98) 100%);
+    backdrop-filter: blur(10px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    border: 8px solid var(--vintage-gold);
+    border-style: ridge;
+    box-shadow: 
+        inset 0 0 100px rgba(0, 0, 0, 0.8),
+        0 0 100px rgba(218, 165, 32, 0.6),
+        0 0 200px rgba(178, 34, 34, 0.4);
     text-align: center;
-    color: var(--secondary-text);
-    padding: 48px;
-    background: var(--glass-bg);
-    border-radius: 24px;
-    border: 1px solid var(--border-color);
-    backdrop-filter: blur(30px);
-    box-shadow: 0 16px 64px rgba(0, 0, 0, 0.4);
-    position: relative;
-    overflow: hidden;
+    padding: 60px;
+    animation: 
+        overlayGlow 3s ease-in-out infinite alternate,
+        overlayFloat 6s ease-in-out infinite;
+    transform: perspective(800px) rotateX(2deg);
+}
+
+@keyframes overlayGlow {
+    0% { 
+        box-shadow: 
+            inset 0 0 100px rgba(0, 0, 0, 0.8),
+            0 0 100px rgba(218, 165, 32, 0.6),
+            0 0 200px rgba(178, 34, 34, 0.4);
+    }
+    100% { 
+        box-shadow: 
+            inset 0 0 100px rgba(0, 0, 0, 0.8),
+            0 0 150px rgba(218, 165, 32, 0.8),
+            0 0 300px rgba(178, 34, 34, 0.6);
+    }
+}
+
+@keyframes overlayFloat {
+    0%, 100% { transform: perspective(800px) rotateX(2deg) translateY(0px); }
+    50% { transform: perspective(800px) rotateX(2deg) translateY(-5px); }
 }
 
 .start-screen::before, .pause-screen::before, .game-over-screen::before {
@@ -396,17 +566,30 @@ body::before {
 .start-screen h2, .pause-screen h2, .game-over-screen h2 {
     font-family: 'Press Start 2P', monospace;
     font-weight: 400;
-    font-size: 1.8em;
+    font-size: 2.2em;
     text-align: center;
     margin-bottom: 24px;
-    color: var(--vintage-gold);
+    background: linear-gradient(45deg, 
+        var(--vintage-gold) 0%,
+        #fff 25%,
+        var(--vintage-red) 50%,
+        #fff 75%,
+        var(--vintage-gold) 100%);
+    background-size: 400% 400%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
     text-shadow: 
-        2px 2px 0px var(--vintage-red),
-        4px 4px 0px var(--vintage-brown),
-        6px 6px 8px rgba(0, 0, 0, 0.8);
+        3px 3px 0px var(--vintage-red),
+        6px 6px 0px var(--vintage-brown),
+        9px 9px 15px rgba(0, 0, 0, 0.9),
+        0 0 30px var(--vintage-gold);
     position: relative;
-    animation: retroPulse 2s ease-in-out infinite;
-    letter-spacing: 2px;
+    animation: 
+        retroPulse 2s ease-in-out infinite,
+        shimmer 3s ease-in-out infinite;
+    letter-spacing: 3px;
+    filter: drop-shadow(0 0 20px var(--vintage-gold));
 }
 
 .start-screen p, .pause-screen p, .game-over-screen p {
@@ -418,24 +601,40 @@ body::before {
 }
 
 .magic-button {
-    background: linear-gradient(135deg, var(--vintage-red), var(--vintage-gold));
-    border: 3px solid var(--vintage-gold);
-    border-style: outset;
+    background: 
+        linear-gradient(45deg, 
+            var(--vintage-red) 0%,
+            var(--vintage-gold) 25%,
+            var(--vintage-red) 50%,
+            var(--vintage-gold) 75%,
+            var(--vintage-red) 100%);
+    background-size: 400% 400%;
+    border: 5px solid var(--vintage-gold);
+    border-style: ridge;
     color: var(--primary-text);
-    padding: 16px 32px;
-    font-size: 0.9em;
+    padding: 20px 40px;
+    font-size: 1em;
     font-family: 'Press Start 2P', monospace;
     font-weight: 400;
     cursor: pointer;
-    transition: all 0.2s ease;
+    transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
     box-shadow: 
-        inset 0 0 0 1px var(--vintage-brown),
-        4px 4px 0px var(--vintage-brown),
-        8px 8px 12px rgba(0, 0, 0, 0.5);
+        inset 0 0 0 2px var(--vintage-brown),
+        inset 0 0 30px rgba(0, 0, 0, 0.5),
+        0 0 30px rgba(218, 165, 32, 0.4),
+        8px 8px 0px var(--vintage-brown),
+        15px 15px 25px rgba(0, 0, 0, 0.7);
     position: relative;
     overflow: hidden;
-    letter-spacing: 1px;
+    letter-spacing: 2px;
     text-transform: uppercase;
+    text-shadow: 
+        2px 2px 0px var(--vintage-brown),
+        0 0 20px rgba(255, 255, 255, 0.5);
+    animation: 
+        buttonShimmer 3s ease-in-out infinite,
+        buttonFloat 4s ease-in-out infinite;
+    transform: perspective(500px) rotateX(5deg);
 }
 
 .magic-button::before {
@@ -450,13 +649,26 @@ body::before {
 }
 
 .magic-button:hover {
-    transform: translate(-1px, -1px);
+    transform: perspective(500px) rotateX(5deg) translateY(-8px) scale(1.05);
     border-style: inset;
     box-shadow: 
-        inset 0 0 0 1px var(--vintage-brown),
-        2px 2px 0px var(--vintage-brown),
-        4px 4px 8px rgba(0, 0, 0, 0.6);
-    background: linear-gradient(135deg, var(--vintage-gold), var(--vintage-blue));
+        inset 0 0 0 2px var(--vintage-brown),
+        inset 0 0 40px rgba(218, 165, 32, 0.3),
+        0 0 60px rgba(218, 165, 32, 0.8),
+        0 20px 0px var(--vintage-brown),
+        0 25px 35px rgba(0, 0, 0, 0.9);
+    background: 
+        linear-gradient(45deg, 
+            var(--vintage-gold) 0%,
+            #fff 25%,
+            var(--vintage-blue) 50%,
+            #fff 75%,
+            var(--vintage-gold) 100%);
+    background-size: 400% 400%;
+    animation: 
+        buttonShimmerFast 0.8s ease-in-out infinite,
+        buttonFloat 4s ease-in-out infinite;
+    filter: brightness(1.2) saturate(1.3);
 }
 
 .magic-button:hover::before {
@@ -464,11 +676,29 @@ body::before {
 }
 
 .magic-button:active {
-    transform: translate(1px, 1px);
+    transform: perspective(500px) rotateX(5deg) translateY(2px) scale(0.98);
     box-shadow: 
-        inset 0 0 0 1px var(--vintage-brown),
-        1px 1px 0px var(--vintage-brown),
-        2px 2px 4px rgba(0, 0, 0, 0.8);
+        inset 0 0 0 2px var(--vintage-brown),
+        inset 0 0 50px rgba(0, 0, 0, 0.8),
+        0 0 20px rgba(218, 165, 32, 0.6),
+        2px 2px 0px var(--vintage-brown),
+        4px 4px 8px rgba(0, 0, 0, 0.9);
+    animation: none;
+}
+
+@keyframes buttonShimmer {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+
+@keyframes buttonShimmerFast {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+
+@keyframes buttonFloat {
+    0%, 100% { transform: perspective(500px) rotateX(5deg) translateY(0px); }
+    50% { transform: perspective(500px) rotateX(5deg) translateY(-2px); }
 }
 
 .magic-effects {
@@ -543,6 +773,22 @@ body::before {
 }
 
 /* Responsive design */
+@media (max-width: 1024px) {
+    .game-container {
+        padding: 15px;
+        transform: none;
+    }
+    
+    .header {
+        padding: 25px;
+        transform: none;
+    }
+    
+    .header h1 {
+        font-size: 1.8em;
+    }
+}
+
 @media (max-width: 768px) {
     .game-area {
         flex-direction: column;
@@ -551,22 +797,7 @@ body::before {
     
     .side-panel {
         width: 100%;
-        flex-direction: row;
-        overflow-x: auto;
-        gap: 16px;
-    }
-    
-    .side-panel > div {
-        min-width: 240px;
-        flex-shrink: 0;
-    }
-    
-    .header h1 {
-        font-size: 2.2em;
-    }
-    
-    .score-board {
-        gap: 16px;
+        max-width: none;
     }
     
     .score-board > div {
